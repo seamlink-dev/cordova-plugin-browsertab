@@ -1,0 +1,43 @@
+{
+  "name": "@seamlink/cordova-plugin-browsertab",
+  "version": "1.0.0",
+  "description": "Open URLs in an app-owned system browser tab: Chrome Custom Tabs on Android, SFSafariViewController on iOS.",
+  "cordova": {
+    "id": "@seamlink/cordova-plugin-browsertab",
+    "platforms": [
+      "android",
+      "ios"
+    ]
+  },
+  "types": "types/index.d.ts",
+  "files": [
+    "plugin.xml",
+    "www",
+    "src",
+    "types",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": "seamlink-dev/cordova-plugin-browsertab",
+  "homepage": "https://github.com/seamlink-dev/cordova-plugin-browsertab",
+  "keywords": [
+    "ecosystem:cordova",
+    "cordova-android",
+    "cordova-ios",
+    "custom-tabs",
+    "safariviewcontroller",
+    "browser-tab"
+  ],
+  "engines": {
+    "cordova": ">=10.0.0",
+    "cordova-android": ">=12.0.0",
+    "cordova-ios": ">=7.0.0"
+  },
+  "author": {
+    "name": "Seamlink Dev Team"
+  },
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/seamlink-dev/cordova-plugin-browsertab/issues"
+  }
+}

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin xmlns="http://apache.org/cordova/ns/plugins/1.0"
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    id="@seamlink/cordova-plugin-browsertab" version="1.0.0">
+
+    <name>Browser Tab</name>
+    <description>Open URLs in an app-owned system browser tab: Chrome Custom Tabs on Android, SFSafariViewController on iOS.</description>
+    <license>MIT</license>
+
+    <engines>
+        <engine name="cordova" version=">=10.0.0" />
+        <engine name="cordova-android" version=">=12.0.0" />
+        <engine name="cordova-ios" version=">=7.0.0" />
+    </engines>
+
+    <js-module src="www/browsertab.js" name="BrowserTab">
+        <clobbers target="cordova.plugins.browserTab" />
+    </js-module>
+
+    <!-- Android: Chrome Custom Tabs -->
+    <platform name="android">
+        <config-file target="res/xml/config.xml" parent="/*">
+            <feature name="BrowserTab">
+                <param name="android-package" value="com.seamlink.cordova.browsertab.BrowserTab" />
+            </feature>
+        </config-file>
+
+        <!-- Android 11+ package visibility: needed to detect browsers that support Custom Tabs -->
+        <config-file target="AndroidManifest.xml" parent="/manifest">
+            <queries>
+                <intent>
+                    <action android:name="android.support.customtabs.action.CustomTabsService" />
+                </intent>
+                <intent>
+                    <action android:name="android.intent.action.VIEW" />
+                    <category android:name="android.intent.category.BROWSABLE" />
+                    <data android:scheme="https" />
+                </intent>
+            </queries>
+        </config-file>
+
+        <source-file src="src/android/BrowserTab.java" target-dir="src/com/seamlink/cordova/browsertab" />
+
+        <preference name="ANDROIDX_BROWSER_VERSION" default="1.10.0" />
+        <framework src="androidx.browser:browser:$ANDROIDX_BROWSER_VERSION" />
+    </platform>
+
+    <!-- iOS: SFSafariViewController -->
+    <platform name="ios">
+        <config-file target="config.xml" parent="/*">
+            <feature name="BrowserTab">
+                <param name="ios-package" value="CDVBrowserTab" />
+            </feature>
+        </config-file>
+
+        <header-file src="src/ios/CDVBrowserTab.h" />
+        <source-file src="src/ios/CDVBrowserTab.m" />
+        <framework src="SafariServices.framework" />
+    </platform>
+
+</plugin>
